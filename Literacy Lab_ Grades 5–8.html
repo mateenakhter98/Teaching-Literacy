@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Literacy Lab: Grades 5–8</title>
+<meta name="claude:search" content="An interactive literacy module for upper primary and middle school. Learners study short lessons and play games on word roots, vocabulary, grammar proofreading, reading comprehension, figurative language and sentence building, then write a paragraph. Includes a progress report and teacher guide.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f8;--card:#fff;--ink:#16233f;--mute:#56627c;--line:#c9d3e6;--mark:#ffe45c;--blue:#2447c5;--on:#fff;--good:#146c43;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101728;--card:#1a2338;--ink:#eef1fa;--mute:#aab4cc;--line:#36425f;--mark:#6b5a00;--blue:#9db2ff;--on:#101728;--good:#72d6a0;--bad:#ff9a91}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101728;--card:#1a2338;--ink:#eef1fa;--mute:#aab4cc;--line:#36425f;--mark:#6b5a00;--blue:#9db2ff;--on:#101728;--good:#72d6a0;--bad:#ff9a91}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:.3em 0 .5em}
+h1{font-size:2.3rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:9px 14px;margin:4px 4px 4px 0;cursor:pointer;text-align:left}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue)}
+.go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:700}
+.unit{display:block;width:100%;border-left:8px solid var(--blue)}
+.right{border-color:var(--good);color:var(--good);font-weight:700}
+.wrong{border-color:var(--bad);color:var(--bad)}
+.mute{color:var(--mute)}
+mark{background:var(--mark);color:var(--ink);padding:0 4px}
+textarea{width:100%;min-height:180px;font:inherit;padding:10px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:8px}
+.scene{width:100%;height:auto;display:block;border-radius:16px}
+.hud{display:flex;gap:8px;flex-wrap:wrap}.hud span{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 14px;font-weight:700}
+.map{position:relative;padding:8px 0}.map:before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:8px dashed var(--line)}
+.stop{position:relative;display:flex;align-items:center;gap:12px;width:78%;margin:18px 0;border-radius:18px;box-shadow:0 5px 0 var(--line);transition:transform .15s}
+.stop:nth-child(even){margin-left:22%}.stop:hover{transform:translateY(-3px)}.stop svg{width:96px;flex:none}
+.owl{display:flex;gap:10px;align-items:center}.owl svg{width:64px;flex:none}
+.pop{animation:pop .4s}@keyframes pop{50%{transform:scale(1.04)}}
+.bit{position:fixed;top:-20px;font-size:24px;pointer-events:none;animation:fall 2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.panels button{margin:0;text-align:center;font-size:2.6rem}.panels small{display:block;font-size:.8rem}
+.slot{display:inline-block;min-width:80px;border-bottom:4px solid var(--blue);text-align:center;font:800 1.8rem Literata,serif;margin:0 3px}
+:root{--bg:#7ad7ff;--blue:#6a1fd0;--line:#ffb02e;--card:#fffdf7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1054;--card:#2a1c6b;--line:#ff5fa8;--blue:#ffd23f;--mute:#d5ccff}}
+:root[data-theme=dark]{--bg:#1b1054;--card:#2a1c6b;--line:#ff5fa8;--blue:#ffd23f;--mute:#d5ccff}
+body{min-height:100vh;background:var(--bg)}
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 15% 20%,#ff5fa888,transparent 38%),radial-gradient(circle at 85% 45%,#ffd23faa,transparent 36%),radial-gradient(circle at 25% 85%,#35d07f99,transparent 42%),radial-gradient(circle at 80% 95%,#8b5cf699,transparent 40%)}
+#sky i{position:absolute;bottom:-60px;font-style:normal;font-weight:800;font-family:Literata,serif;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+main>h2{background:var(--card);display:table;padding:4px 14px;border-radius:12px}main>p{background:var(--card);border-radius:10px;padding:4px 12px;width:fit-content}
+.card{border:3px solid var(--line);box-shadow:0 6px 0 #0002}
+.stop{border-width:4px}.stop:nth-child(4n+1){border-color:#ff3d8b}.stop:nth-child(4n+2){border-color:#ff8a00}.stop:nth-child(4n+3){border-color:#12a866}.stop:nth-child(4n){border-color:#7c3aed}
+.go{background:linear-gradient(90deg,#d6246e,#6a1fd0);border:0;color:#fff;box-shadow:0 5px 0 #0003}
+.map:before{border-color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const U=[
+{id:'roots',name:'Word forge',about:'Prefixes, roots and suffixes',type:'mc',
+lesson:'Long words are built from parts. <b>bene</b> = good, <b>mal</b> = bad, <b>chron</b> = time, <b>spect</b> = look, <b>-ology</b> = study of, <b>-less</b> = without. Decode the parts to work out a new word.',
+q:[['A <b>benevolent</b> ruler is…','kind and well-meaning','very strict','rarely seen'],['Events in <b>chronological</b> order are arranged by…','time','size','importance'],['To <b>retrospect</b> is to…','look back','speak again','build upward'],['Which word means “to work badly”?','malfunction','benefit','transport'],['Build a word for “that cannot be seen”.','in + vis + ible','un + aud + able','pre + vid + ion'],['<b>Geology</b> is the study of…','the Earth','living things','the stars']]},
+{id:'vocab',name:'Word sprint',about:'Synonyms and antonyms against the clock',type:'mc',time:60,
+lesson:'A <b>synonym</b> means nearly the same; an <b>antonym</b> means the opposite. You have 60 seconds.',
+q:[['Synonym of <b>reluctant</b>','unwilling','eager','careless'],['Antonym of <b>scarce</b>','plentiful','rare','tiny'],['Synonym of <b>diligent</b>','hard-working','clever','silent'],['Antonym of <b>expand</b>','contract','extend','explain'],['Synonym of <b>vivid</b>','bright and clear','dull','quick'],['Antonym of <b>humble</b>','arrogant','modest','gentle'],['Synonym of <b>conceal</b>','hide','reveal','collect'],['Antonym of <b>temporary</b>','permanent','brief','modern']]},
+{id:'proof',name:'Error hunt',about:'Proofread like an editor',type:'hunt',
+lesson:'Check subject–verb agreement, tense, homophones (their/there, its/it’s) and pronoun case. Tap the one wrong word in each sentence.',
+q:[['The list of items are on the desk.','are','is'],['Their going to visit the museum tomorrow.','Their','They’re'],['Yesterday she walks to school in the rain.','walks','walked'],['The dog wagged it’s tail happily.','it’s','its'],['Sara and me finished the project early.','me','I'],['Each of the players have a locker.','have','has']]},
+{id:'read',name:'Close reading',about:'Main idea, inference and evidence',type:'mc',
+passage:'When the canal behind Hamid’s street began to smell, most neighbours shut their windows and complained. Hamid’s daughter, Noor, did something else. For three weeks she filled a jar from the same spot each morning, labelled it, and noted what floated inside. Plastic wrappers appeared daily, but the water turned darkest on the two mornings after the weekly market. She carried her jars and notebook to the ward office. The officer, who had ignored many complaints, read every page. A month later, bins stood at the market gate.',
+lesson:'An <b>inference</b> is a conclusion supported by clues the text gives but does not state outright.',
+q:[['What is the main idea?','Careful evidence can achieve what complaints may not','Markets should be closed','Canals always smell bad'],['What can you infer caused much of the dark water?','Waste from the weekly market','Heavy rain','The ward office'],['Why did the officer probably act this time?','Noor brought organised proof','Noor was the loudest','The smell had already gone'],['Which word best describes Noor?','methodical','impatient','timid'],['Which detail is the strongest evidence?','Water was darkest after market days','Neighbours shut windows','Bins are useful']]},
+{id:'figure',name:'Figure it out',about:'Figurative language',type:'mc',
+lesson:'<b>Simile</b> compares using like or as. <b>Metaphor</b> says one thing is another. <b>Personification</b> gives human actions to non-humans. <b>Hyperbole</b> exaggerates. <b>Alliteration</b> repeats starting sounds.',
+q:[['🐝🏫<br>The classroom was a beehive.','Metaphor','Simile','Hyperbole'],['🌬️🌳<br>The wind whispered through the trees.','Personification','Alliteration','Simile'],['🏃🦌<br>He ran like a startled deer.','Simile','Metaphor','Personification'],['🎒🐘<br>My bag weighs a tonne.','Hyperbole','Simile','Alliteration'],['🦢🌊<br>Seven silver swans swam silently.','Alliteration','Metaphor','Hyperbole']]},
+{id:'build',name:'Sentence architect',about:'Complex sentences and connectives',type:'order',
+lesson:'A complex sentence joins a main clause to a dependent one using words like <b>although, because, unless, while</b>. Tap the chunks in order.',
+q:[['Although it was raining,','the children','continued','their game.'],['The bridge','which was built last year','has already','begun to crack.'],['Unless we','save water now,','the city may','face shortages.'],['Because she had','practised every evening,','Amal spoke','with confidence.']]},
+{id:'write',name:'Writing studio',about:'Plan and write a persuasive paragraph',type:'write',
+lesson:'Use <b>PEEL</b>: Point, Evidence, Explanation, Link. Prompt: <i>Should schools give a daily reading period? Persuade your head teacher.</i>'}];
+const app=document.getElementById('app');let S={},draft='',timer;
+try{S=JSON.parse(localStorage.litlab||'{}');draft=localStorage.litdraft||''}catch(e){}
+const save=()=>{try{localStorage.litlab=JSON.stringify(S);localStorage.litdraft=draft}catch(e){}};
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const el=(tag,html,cls,fn,to=app)=>{const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(fn)e.onclick=fn;to.appendChild(e);return e};
+function home(){
+clearInterval(timer);app.innerHTML='';
+el('h1','Literacy <mark>Lab</mark>');
+el('p','Seven units for Grades 5–8. Read the short lesson, play, then check your report.');
+U.forEach(u=>el('button',`<h3>${u.name}</h3>${u.about}<br><span class="mute">${S[u.id]!=null?'Best: '+S[u.id]+'%':'Not yet tried'}</span>`,'unit',()=>intro(u)));
+const done=U.filter(u=>S[u.id]!=null);
+el('div',`<h2>Progress report</h2>${done.length} of ${U.length} units tried.${done.length?' Average: '+Math.round(done.reduce((n,u)=>n+S[u.id],0)/done.length)+'%. Revisit: '+(done.filter(u=>S[u.id]<70).map(u=>u.name).join(', ')||'none so far')+'.':''}`,'card');
+el('details','<summary><b>Teacher guide</b></summary><p>Suggested plan: one unit per 40-minute lesson. Spend 10 minutes teaching, 15 playing in pairs, 15 applying.</p><p>Follow-ups: list five new words from a root; write two antonym sentences; explain each proofreading fix aloud; collect evidence on a local issue; write a poem using three devices; combine sentences from a textbook.</p><p>Writing rubric (4 marks each): clear point, relevant evidence, explanation, accuracy. Scores are saved only in this browser.</p>','card');
+el('button','Reset progress','',()=>{S={};draft='';save();home()});
+}
+function intro(u){
+app.innerHTML='';el('button','All units','',home);el('h2',u.name);el('div',u.lesson,'card');
+if(u.type=='write')return write(u);
+el('button','Start','go',()=>play(u,u.type=='mc'?mix(u.q):u.q,0,0,u.time));
+}
+function finish(u,score,total){
+clearInterval(timer);const p=Math.round(score/total*100);S[u.id]=Math.max(p,S[u.id]||0);save();
+app.innerHTML='';el('h2',`${score} of ${total} correct (${p}%)`);
+el('p',p>=80?'Strong work. Try the next unit.':'Reread the lesson and try once more.');
+el('button','Play again','go',()=>intro(u));el('button','All units','',home);
+}
+function play(u,q,i,score,left){
+clearInterval(timer);if(i>=q.length)return finish(u,score,q.length);
+app.innerHTML='';el('button','All units','',home);el('p',`${u.name}: question ${i+1} of ${q.length}`,'mute');
+if(left){const t=el('p',`<b>${left} seconds left</b>`);timer=setInterval(()=>{left--;t.innerHTML=`<b>${left} seconds left</b>`;if(left<=0)finish(u,score,q.length)},1000)}
+if(u.passage)el('div',u.passage,'card');
+const item=q[i],box=el('div','','card');let locked=false;
+const done=(ok,note)=>{locked=true;react(ok,box);el('p',(ok?'Correct. ':'Not quite. ')+note,ok?'right':'wrong',null,box);el('button','Next','go',()=>play(u,q,i+1,score+ok,left),box)};
+if(u.type=='mc'){
+el('h3',item[0],'',null,box);
+mix(item.slice(1)).forEach(o=>{const b=el('button',o,'unit',()=>{if(locked)return;const ok=o==item[1];b.classList.add(ok?'right':'wrong');done(ok,'Answer: '+item[1])},box)});
+}else if(u.type=='hunt'){
+el('h3','Tap the mistake','',null,box);
+item[0].split(' ').forEach(w=>{const clean=w.replace(/[.,]/g,'');const b=el('button',w,'',()=>{if(locked)return;const ok=clean==item[1];b.classList.add(ok?'right':'wrong');done(ok,`Change “${item[1]}” to “${item[2]}”.`)},box)});
+}else if(u.type=='machine'){
+el('h3','Make a word that means: <mark>'+item[0]+'</mark>','',null,box);
+const answer=item.slice(1),pick=[];const view=el('p','','',null,box);
+const show=()=>view.innerHTML=answer.map((a,k)=>`<span class="slot">${pick[k]||'?'}</span>`).join('+');show();
+mix(answer.concat(['mis','pre','ful','port','ist'].filter(x=>!answer.includes(x)).slice(0,3))).forEach(p=>el('button','⚙️ '+p,'',()=>{if(locked)return;pick.push(p);show();if(pick.length==answer.length)done(pick.join('')==answer.join(''),answer.join(' + ')+' = '+answer.join(''))},box));
+el('button','Clear the machine','',()=>{if(!locked){pick.length=0;show()}},box);
+}else{
+const picked=[];el('h3','Build the sentence','',null,box);const line=el('p','…','',null,box),bank=el('div','','',null,box);
+const draw=()=>{bank.innerHTML='';picked.length=0;line.textContent='…';mix(item).forEach(c=>{const b=el('button',c,'',()=>{if(locked)return;picked.push(c);b.hidden=true;line.textContent=picked.join(' ');if(picked.length==item.length)done(picked.join(' ')==item.join(' '),item.join(' '))},bank)})};
+draw();el('button','Start this sentence again','',()=>{if(!locked)draw()},box);
+}}
+function write(u){
+const t=el('textarea','');t.value=draft;t.setAttribute('aria-label','Your paragraph');
+const info=el('p','','mute'),checks=el('div','','card');
+const marks=['I stated my point in the first sentence','I gave an example or fact','I explained why it matters','I linked back to the question','I proofread for errors'];
+const boxes=marks.map(m=>{const l=el('label',`<input type="checkbox"> ${m}<br>`,'',null,checks);return l.firstChild});
+const count=()=>{const n=(t.value.match(/\S+/g)||[]).length;info.textContent=`${n} words. Aim for 80–150.`;return n};
+t.oninput=()=>{draft=t.value;save();count()};count();
+el('button','Finish and record','go',()=>{if(count()<40){info.textContent='Write at least 40 words before recording.';return}finish(u,boxes.filter(b=>b.checked).length,marks.length)});
+el('p','This score is your own checklist. Ask a teacher or partner to read your paragraph too.','mute');
+}
+U.splice(1,0,{id:'machine',name:'Word machine',about:'Snap gears together to build words',type:'machine',lesson:'Feed the machine the right parts <b>in order</b>. <b>un, in</b> = not; <b>re</b> = again; <b>vis</b> = see; <b>bio</b> = life; <b>graph</b> = write; <b>-able, -ible</b> = can be.',q:[['not able to be seen','in','vis','ible'],['can be used again','re','us','able'],['the written story of a life','bio','graph','y'],['not able to be broken','un','break','able']]});
+const LOOK={roots:['🌳','🔤'],machine:['⚙️','🏭'],vocab:['⏱️','⚡'],proof:['🔍','✏️'],read:['🫙','📓'],figure:['🐝','🌬️'],build:['🧱','🏗️'],write:['🖋️','📜']};
+const art=(id,i)=>`<svg viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" rx="16" fill="hsl(${i*47},75%,82%)"/><ellipse cx="50" cy="84" rx="70" ry="24" fill="hsl(${i*47+90},45%,55%)"/><circle cx="80" cy="18" r="9" fill="#ffd23f"/><text x="18" y="58" font-size="36">${LOOK[id][0]}</text><text x="58" y="66" font-size="24">${LOOK[id][1]}</text></svg>`;
+const owl='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="36" rx="24" ry="27" fill="#8a5a35"/><path d="M10 18 14 2 27 13M54 18 50 2 37 13" fill="#8a5a35"/><ellipse cx="32" cy="46" rx="15" ry="15" fill="#f3d9a4"/><g fill="#fff"><circle cx="22" cy="25" r="11"/><circle cx="42" cy="25" r="11"/></g><g fill="#16233f"><circle cx="23" cy="26" r="5"/><circle cx="41" cy="26" r="5"/></g><path d="M27 33h10l-5 8z" fill="#f5a623"/></svg>';
+let xp=0,streak=0,quiet=false,ac;
+try{xp=+localStorage.litxp||0}catch(e){}
+function beep(ok){if(quiet)return;try{ac=ac||new AudioContext();(ok?[523,659,784]:[220,180]).forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+k*.1);o.stop(ac.currentTime+k*.1+.09)})}catch(e){}}
+function react(ok,box){streak=ok?streak+1:0;if(ok){xp+=10+Math.min(streak,5)*2;try{localStorage.litxp=xp}catch(e){}}beep(ok);box.classList.add('pop');el('div',owl+`<b>${ok?(streak>2?streak+' in a row! You are flying.':'Hoot! Well spotted.'):'Good try. Read the clue below.'}</b>`,'owl',null,box)}
+function party(){for(let k=0;k<30;k++){const b=el('span',['⭐','📚','✨','🎉'][k%4],'bit',null,document.body);b.style.left=Math.random()*95+'%';b.style.animationDelay=Math.random()+'s';setTimeout(()=>b.remove(),3200)}}
+const oldFinish=finish;finish=(u,s,t)=>{oldFinish(u,s,t);if(s/t>=.7)party();el('div',owl+`<b>${'⭐'.repeat(Math.max(1,Math.round(s/t*3)))} You now have ${xp} XP.</b>`,'owl card')};
+const oldIntro=intro;intro=u=>{oldIntro(u);const d=el('div',art(u.id,U.indexOf(u)),'');d.style.maxWidth='260px';app.insertBefore(d,app.children[1]);
+if(u.id=='read'){const p=el('div','','panels');[['🏘️💨','The smell','Neighbours only complain. What else could someone do?'],['🫙📓','The evidence','Noor samples the same spot daily. Why the same spot?'],['🏛️🗑️','The result','Bins appear. What changed the officer’s mind?']].forEach(c=>{const b=el('button',c[0]+`<small>${c[1]}</small>`,'',()=>{tip.textContent=c[2]},p)});const tip=el('p','Tap a picture to think before you read.','mute');app.insertBefore(p,app.lastElementChild.previousElementSibling.previousElementSibling);app.insertBefore(tip,p.nextSibling)}};
+home=()=>{clearInterval(timer);streak=0;app.innerHTML='';
+el('div','<svg class="scene" viewBox="0 0 400 170" role="img" aria-label="A village of words"><rect width="400" height="170" fill="#bfe6ff"/><circle cx="345" cy="36" r="22" fill="#ffd23f"/><path d="M0 120Q90 60 190 120T400 100V170H0Z" fill="#7cc576"/><path d="M0 145Q120 110 230 145T400 135V170H0Z" fill="#4a9d5b"/><path d="M45 125V85l30-25 30 25v40z" fill="#fff1cf"/><path d="M40 88l35-32 35 32" fill="none" stroke="#d9534f" stroke-width="9"/><rect x="66" y="100" width="18" height="25" fill="#8a5a35"/><text x="130" y="55" font-size="30" font-weight="800" fill="#16233f" font-family="Georgia">Literacy Lab</text><text x="150" y="80" font-size="14" fill="#16233f">Explore the village of words</text><text x="250" y="140" font-size="34">📚🦉🌳</text></svg>');
+const h=el('div',`<span>✨ ${xp} XP</span><span>🏅 Level ${1+Math.floor(xp/100)}</span>`,'hud');el('button',quiet?'🔇 Sound off':'🔊 Sound on','',()=>{quiet=!quiet;home()},h);
+const m=el('div','','map');U.forEach((u,i)=>el('button',art(u.id,i)+`<span><b>${u.name}</b><br>${u.about}<br><span class="mute">${S[u.id]!=null?'⭐'.repeat(Math.max(1,Math.round(S[u.id]*.03)))+' '+S[u.id]+'%':'Ready to explore'}</span></span>`,'stop',()=>intro(u),m));
+el('details','<summary><b>Teacher guide</b></summary><p>Use one stop per 40-minute lesson: 10 minutes teaching, 15 playing in pairs, 15 applying (write new sentences with the words or skills practised).</p><p>Writing rubric, 4 marks each: clear point, evidence, explanation, accuracy.</p>','card');
+el('button','Reset progress','',()=>{S={};xp=0;draft='';save();try{localStorage.litxp=0}catch(e){}home()})};
+const sky=el('div','','',null,document.body);sky.id='sky';sky.setAttribute('aria-hidden','true');
+for(let k=0;k<28;k++){const i=el('i',['A','b','C','?','⭐','🎈','🦋','📖','z','!'][k%10],'',null,sky);i.style.cssText=`left:${(k*37)%100}%;font-size:${22+k%4*10}px;color:${['#d6246e','#6a1fd0','#e56b00','#08744a'][k%4]};animation-duration:${14+k%7*3}s;animation-delay:-${k*1.7}s`}
+home();
+</script>
+</body>
+</html>
